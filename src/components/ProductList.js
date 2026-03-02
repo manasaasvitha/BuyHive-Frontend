@@ -13,7 +13,7 @@ function ProductList({ onAddToCart, searchQuery, user }) {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get("https://buyhive-7.onrender.com/products");
+        const res = await axios.get("https://buyhive-backend-r9dh.onrender.com/products");
         setProducts(res.data.products || []);
       } catch (err) {
         console.error("Failed to load products", err);
@@ -34,7 +34,7 @@ function ProductList({ onAddToCart, searchQuery, user }) {
     }
 
     try {
-      await axios.post("https://buyhive-7.onrender.com/cart", {
+      await axios.post("https://buyhive-backend-r9dh.onrender.com/cart", {
         userEmail: user.email,
         productId: product._id,
         name: product.name,

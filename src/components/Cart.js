@@ -21,7 +21,7 @@ const Cart = ({ cartItems, onUpdateQuantity, onRemoveFromCart, onClearCart, user
 
     try {
       // Update backend
-      await axios.post("https://buyhive-7.onrender.com/cart", {
+      await axios.post("https://buyhive-backend-r9dh.onrender.com/cart", {
         userEmail: user.email,
         productId,
         name: existingItem.name,
@@ -44,7 +44,7 @@ const Cart = ({ cartItems, onUpdateQuantity, onRemoveFromCart, onClearCart, user
     }
 
     try {
-      await axios.delete(`https://buyhive-7.onrender.com/cart/${userEmail}/${productId}`);
+      await axios.delete(`https://buyhive-backend-r9dh.onrender.com/cart/${userEmail}/${productId}`);
       onRemoveFromCart(productId);
     } catch (err) {
       console.error("❌ Deletion failed:", err.response?.data || err.message);
@@ -58,7 +58,7 @@ const Cart = ({ cartItems, onUpdateQuantity, onRemoveFromCart, onClearCart, user
 
     //toast.info("⏳ Placing your order, please wait...");
     try {
-      const response = await axios.post("https://buyhive-7.onrender.com/orders/place-order", {
+      const response = await axios.post("https://buyhive-backend-r9dh.onrender.com/orders/place-order", {
         userEmail,
       });
      

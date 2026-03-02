@@ -23,7 +23,7 @@ const Signup = ({ onSwitch, onSignup }) => {
     }
 
     try {
-      const response = await axios.post("https://buyhive-7.onrender.com/signup", formData);
+      const response = await axios.post("https://buyhive-backend-r9dh.onrender.com/signup", formData);
 
       if (response.status === 201 && response.data.success) {
         const newUser = response.data.user;

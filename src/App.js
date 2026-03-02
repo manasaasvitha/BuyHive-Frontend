@@ -30,7 +30,7 @@ const AppRoutes = ({ user, setUser, cart, setCart, searchQuery, setSearchQuery }
 
       try {
         const response = await axios.get(
-          `https://buyhive-7.onrender.com/cart/${encodeURIComponent(user.email)}`
+          `https://buyhive-backend-r9dh.onrender.com/cart/${encodeURIComponent(user.email)}`
         );
 
         const cartItemsFromDB = response.data.cartItems.map(item => ({
@@ -67,7 +67,7 @@ const AppRoutes = ({ user, setUser, cart, setCart, searchQuery, setSearchQuery }
     if (!user?.email) return;
 
     try {
-      await axios.post("https://buyhive-7.onrender.com/cart", {
+      await axios.post("https://buyhive-backend-r9dh.onrender.com/cart", {
         userEmail: user.email,
         productId: product._id,
         name: product.name,
@@ -90,7 +90,7 @@ const AppRoutes = ({ user, setUser, cart, setCart, searchQuery, setSearchQuery }
     if (!user?.email) return;
 
     try {
-      await axios.post("https://buyhive-7.onrender.com/cart", {
+      await axios.post("https://buyhive-backend-r9dh.onrender.com/cart", {
         userEmail: user.email,
         productId,
         quantity
@@ -106,7 +106,7 @@ const AppRoutes = ({ user, setUser, cart, setCart, searchQuery, setSearchQuery }
 
     try {
       await axios.delete(
-      `https://buyhive-7.onrender.com/cart/${encodeURIComponent(user.email)}/${productId}`
+      `https://buyhive-backend-r9dh.onrender.com/cart/${encodeURIComponent(user.email)}/${productId}`
       );
       
       setCart(cart.filter((item) => item.productId !== productId));
@@ -121,7 +121,7 @@ const AppRoutes = ({ user, setUser, cart, setCart, searchQuery, setSearchQuery }
 
     try {
       await axios.delete(
-        `https://buyhive-7.onrender.com/cart/all/${encodeURIComponent(user.email)}`
+        `https://buyhive-backend-r9dh.onrender.com/cart/all/${encodeURIComponent(user.email)}`
       );
       setCart([]);
     } catch (err) {
@@ -134,7 +134,7 @@ const AppRoutes = ({ user, setUser, cart, setCart, searchQuery, setSearchQuery }
     const token = Cookies.get("token");
     if (token) {
       try {
-        await axios.post("https://buyhive-7.onrender.com/logout", { token });
+        await axios.post("https://buyhive-backend-r9dh.onrender.com/logout", { token });
       } catch (err) {
         console.error("Logout API error", err);
       }

@@ -131,7 +131,7 @@ const Login = ({ onLogin, onSwitch }) => {
     }
 
     try {
-      const response = await axios.post("https://buyhive-7.onrender.com/login", formData);
+      const response = await axios.post("https://buyhive-backend-r9dh.onrender.com/login", formData);
 
       if (response.status === 200 && response.data.success) {
         const { user } = response.data;

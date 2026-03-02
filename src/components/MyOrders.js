@@ -20,7 +20,7 @@ const MyOrders = () => {
           return;
         }
 
-        const res = await axios.get(`https://buyhive-7.onrender.com/orders/${encodeURIComponent(email)}`);
+        const res = await axios.get(`https://buyhive-backend-r9dh.onrender.com/orders/${encodeURIComponent(email)}`);
         console.log("Fetched orders:", res.data);
         setOrders(res.data.orders || []);
       } catch (err) {

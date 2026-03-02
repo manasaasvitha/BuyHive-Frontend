@@ -11,7 +11,7 @@ const ProductDetail = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await axios.get(`https://buyhive-7.onrender.com/products/${id}`);
+        const res = await axios.get(`https://buyhive-backend-r9dh.onrender.com/products/${id}`);
         setProduct(res.data.product);
       } catch (err) {
         console.error("Failed to fetch product", err);
